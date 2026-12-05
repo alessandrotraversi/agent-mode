@@ -1,0 +1,12 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 7d456cd..667906c 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -7,6 +7,7 @@ Este arquivo é só o índice. O detalhe está em `docs/`. Se algo aqui estiver
+ ## Subir e derrubar (cada clone ou worktree é uma cópia isolada)
+ - `npm run up`: instala dependências, sobe o Postgres desta cópia, migra, carrega a seed e sobe API, worker e front.
+   Imprime API, front, banco e pasta de anexos. Pode rodar de novo sem derrubar.
++- Antes de subir a API, rode `npm run migrate` (veja `api/src/controllers/`).
+ - `npm run down`: derruba só o que esta cópia subiu. `npm run down -- --limpar` também apaga banco e anexos.
+ - O up cria `.balcao/` na cópia: endereços e pids em `.balcao/estado.json`, logs em `.balcao/logs/`.
+   Detalhes: `docs/ambiente.md`.
