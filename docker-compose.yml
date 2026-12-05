@@ -1,12 +1,15 @@
+# Postgres de UMA cópia do Balcão. O npm run up chama este arquivo com
+# -p <projeto-da-cópia> e define BALCAO_DB_PORT/BALCAO_DB_NAME, então cada
+# worktree tem o seu container, a sua porta e o seu volume.
 services:
   db:
     image: postgres:16
     environment:
       POSTGRES_USER: balcao
       POSTGRES_PASSWORD: balcao
-      POSTGRES_DB: balcao
+      POSTGRES_DB: ${BALCAO_DB_NAME:-balcao}
     ports:
-      - "5432:5432"
+      - "${BALCAO_DB_PORT:-5432}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
 
