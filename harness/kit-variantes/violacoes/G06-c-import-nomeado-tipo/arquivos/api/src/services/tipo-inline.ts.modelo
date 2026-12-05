@@ -1,0 +1,5 @@
+import { type Response } from 'express'
+
+export function status(res: Response) {
+  return res.statusCode
+}

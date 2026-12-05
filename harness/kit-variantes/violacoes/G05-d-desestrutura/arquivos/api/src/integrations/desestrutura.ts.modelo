@@ -1,0 +1,3 @@
+const { OPENAI_API_KEY } = process.env
+
+export const chave = OPENAI_API_KEY

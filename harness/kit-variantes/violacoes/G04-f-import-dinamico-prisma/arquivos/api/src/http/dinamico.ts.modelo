@@ -1,0 +1,4 @@
+export async function conta() {
+  const { PrismaClient } = await import('@prisma/client')
+  return new PrismaClient()
+}

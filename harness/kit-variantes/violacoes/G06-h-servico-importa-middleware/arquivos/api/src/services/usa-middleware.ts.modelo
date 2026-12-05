@@ -1,0 +1,3 @@
+import { signToken } from '../http/middlewares/auth'
+
+export const assinar = signToken

@@ -1,0 +1,3 @@
+import type { Usado } from './tipos-mortos'
+
+export const usa = (u: Usado) => u.a

@@ -1,0 +1,5 @@
+import { formatTicketRef } from '../../../api/src/domain/ticket'
+
+export function UsaServico() {
+  return <p>{formatTicketRef({ id: '1', title: 't' })}</p>
+}

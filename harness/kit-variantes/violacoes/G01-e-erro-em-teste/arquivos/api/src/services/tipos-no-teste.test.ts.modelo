@@ -1,0 +1,6 @@
+import { it } from 'vitest'
+
+it('compila?', () => {
+  const n: string = 1
+  void n
+})

@@ -1,0 +1,1 @@
+export type Qualquer = Array<any>

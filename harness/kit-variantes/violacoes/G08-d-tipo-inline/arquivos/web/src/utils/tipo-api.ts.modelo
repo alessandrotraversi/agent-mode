@@ -1,0 +1,1 @@
+export type U = import('../../../api/src/domain/user').PublicUser

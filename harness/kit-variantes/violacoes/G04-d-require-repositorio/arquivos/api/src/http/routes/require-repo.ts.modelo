@@ -1,0 +1,4 @@
+// eslint-free
+const repo = require('../../repositories/ticket-repository') as { ticketRepository: unknown }
+
+export const r = repo.ticketRepository

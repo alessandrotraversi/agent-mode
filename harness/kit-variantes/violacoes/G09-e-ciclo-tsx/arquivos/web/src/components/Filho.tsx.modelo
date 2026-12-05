@@ -1,0 +1,5 @@
+import { Pai } from './Pai'
+
+export function Filho(): JSX.Element | null {
+  return Math.random() > 2 ? <Pai /> : null
+}

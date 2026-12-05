@@ -1,0 +1,5 @@
+export type Usado = { a: number }
+
+export interface Morto {
+  b: string
+}

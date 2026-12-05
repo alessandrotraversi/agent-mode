@@ -1,0 +1,3 @@
+import { c } from './tres-c'
+
+export const b = (): number => c() + 1

@@ -1,0 +1,4 @@
+export function CartaoResumo({ total }: { total: number }) {
+  const texto: number = `total ${total}`
+  return <p>{texto}</p>
+}

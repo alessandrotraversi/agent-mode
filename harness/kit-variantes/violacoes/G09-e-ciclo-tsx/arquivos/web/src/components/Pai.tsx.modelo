@@ -1,0 +1,5 @@
+import { Filho } from './Filho'
+
+export function Pai() {
+  return <Filho />
+}

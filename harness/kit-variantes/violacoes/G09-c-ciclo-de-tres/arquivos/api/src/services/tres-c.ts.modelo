@@ -1,0 +1,3 @@
+import { a } from './tres-a'
+
+export const c = (): number => (Math.random() > 2 ? a() : 0)

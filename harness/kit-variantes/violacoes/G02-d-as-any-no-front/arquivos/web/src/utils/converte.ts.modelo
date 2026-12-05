@@ -1,0 +1,3 @@
+export function converte(valor: unknown): number {
+  return (valor as any).total
+}

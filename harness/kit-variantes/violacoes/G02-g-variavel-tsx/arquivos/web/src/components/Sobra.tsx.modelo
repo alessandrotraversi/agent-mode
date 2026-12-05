@@ -1,0 +1,4 @@
+export function Sobra() {
+  const sobra = 2
+  return <span>oi</span>
+}
