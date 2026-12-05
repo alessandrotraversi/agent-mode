@@ -181,6 +181,45 @@ async function supressoes() {
   return { nome: 'G1/G2 sem supressões', ok: violacoes.length === 0, log: '', violacoes }
 }
 
+// G14 (própria): o AGENTS.md não mente. Até 60 linhas; todo caminho entre crases
+// existe e todo `npm run <script>` existe no package.json da pasta citada.
+async function g14() {
+  const violacoes = []
+  const arq = path.join(RAIZ, 'AGENTS.md')
+  if (!fs.existsSync(arq)) return { nome: 'G14 AGENTS.md confiável', ok: false, log: '', violacoes: [{ id: 'G14', arquivo: 'AGENTS.md', detalhe: 'arquivo não existe' }] }
+  const linhas = fs.readFileSync(arq, 'utf8').replace(/\n$/, '').split('\n')
+  if (linhas.length > 60) violacoes.push({ id: 'G14', arquivo: 'AGENTS.md', detalhe: `tem ${linhas.length} linhas (máximo 60)` })
+  const scripts = (dir) => {
+    try {
+      return JSON.parse(fs.readFileSync(path.join(RAIZ, dir, 'package.json'), 'utf8')).scripts || {}
+    } catch {
+      return {}
+    }
+  }
+  linhas.forEach((linha, i) => {
+    for (const [, trecho] of linha.matchAll(/`([^`]+)`/g)) {
+      // comandos: "npm run x" (com "cd pasta &&" opcional)
+      const cmd = trecho.match(/^(?:cd ([\w./-]+) && )?(?:[A-Z_]+=\S+ )*npm (?:run )?([\w:-]+)/)
+      if (cmd) {
+        const dir = cmd[1] || '.'
+        const nome = cmd[2]
+        if (!fs.existsSync(path.join(RAIZ, dir))) violacoes.push({ id: 'G14', arquivo: 'AGENTS.md', detalhe: `linha ${i + 1}: pasta ${dir} não existe` })
+        else if (!['ci', 'install', 'uninstall', 'exec'].includes(nome) && !(nome in scripts(dir))) {
+          violacoes.push({ id: 'G14', arquivo: 'AGENTS.md', detalhe: `linha ${i + 1}: script "${nome}" não existe em ${dir}/package.json` })
+        }
+        continue
+      }
+      // caminhos: contém "/" ou termina em extensão conhecida, sem espaços nem placeholders
+      if (/\s|<|\*|^https?:|@/.test(trecho)) continue
+      if (!/\/|\.(md|mjs|ts|tsx|json|yml|sh)$/.test(trecho)) continue
+      const alvo = trecho.replace(/\/$/, '')
+      if (alvo.startsWith('.balcao')) continue // criado pelo npm run up de cada cópia
+      if (!fs.existsSync(path.join(RAIZ, alvo))) violacoes.push({ id: 'G14', arquivo: 'AGENTS.md', detalhe: `linha ${i + 1}: caminho ${trecho} não existe` })
+    }
+  })
+  return { nome: 'G14 AGENTS.md confiável', ok: violacoes.length === 0, log: '', violacoes }
+}
+
 // ------------------------------------------------------------------ execução
 
 const tarefas = []
@@ -190,6 +229,7 @@ if (quer('G2')) tarefas.push(g2())
 if (quer('G3')) tarefas.push(g3())
 if (quer('G4', 'G5', 'G6', 'G7', 'G8', 'G9', 'G11', 'G12', 'G13')) tarefas.push(arquitetura())
 if (quer('G10')) tarefas.push(g10('api'), g10('web'))
+if (quer('G14')) tarefas.push(g14())
 
 const inicio = Date.now()
 const resultados = await Promise.all(tarefas)

@@ -3,14 +3,14 @@
 # Bloqueia o commit se qualquer gate falhar. Roda, no mínimo:
 #   G1  tipos (tsc --noEmit em api/ e web/)
 #   G2  lint  (eslint em api/ e web/, sem warning)
-# e também testes (G3), arquitetura (G4-G9, G11-G13) e código morto (G10). Leva ~5 s.
+# e também testes (G3), arquitetura (G4-G9, G11-G13) e código morto (G10), além da G14 (AGENTS.md confiável). Leva ~5 s.
 cd "$(git rev-parse --show-toplevel)" || exit 1
 if [ ! -x node_modules/.bin/eslint ] || [ ! -x api/node_modules/.bin/tsc ] || [ ! -x web/node_modules/.bin/tsc ]; then
   echo "pre-commit: dependências não instaladas. Rode npm run up (ou npm ci na raiz, em api/ e em web/)." >&2
   exit 1
 fi
 echo "pre-commit: rodando gates G1 (tipos), G2 (lint), G3-G13..."
-node scripts/gates.mjs --only G1,G2,G3,G4,G5,G6,G7,G8,G9,G10,G11,G12,G13 || {
+node scripts/gates.mjs --only G1,G2,G3,G4,G5,G6,G7,G8,G9,G10,G11,G12,G13,G14 || {
   echo "" >&2
   echo "pre-commit: commit bloqueado pelos gates. Corrija as violações acima (sem comentários de supressão)." >&2
   exit 1
