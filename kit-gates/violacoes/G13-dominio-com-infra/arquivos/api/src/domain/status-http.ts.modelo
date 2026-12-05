@@ -1,0 +1,5 @@
+import type { Response } from 'express'
+
+export function responder(res: Response): void {
+  res.status(204).end()
+}

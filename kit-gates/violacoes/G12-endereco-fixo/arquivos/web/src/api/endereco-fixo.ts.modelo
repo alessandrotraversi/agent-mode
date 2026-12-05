@@ -1,0 +1,3 @@
+export function urlDoAnexo(id: string): string {
+  return `http://localhost:4000/api/attachments/${id}/download`
+}
