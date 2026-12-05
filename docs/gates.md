@@ -89,4 +89,5 @@ git checkout -- AGENTS.md
 ## Hook de pre-commit
 
 `.githooks/pre-commit` roda `node scripts/gates.mjs --only G1,G2,...,G14`, ou seja, tipos (G1) e lint (G2)
-mais todas as outras regras (cerca de 5 s). O `npm run up` ativa o hook com `git config core.hooksPath .githooks`.
+mais todas as outras regras (cerca de 5 s). `.githooks/pre-push` roda todos os gates de novo antes do push,
+para barrar commits que entraram com `--no-verify`. O `npm run up` ativa os dois com `git config core.hooksPath .githooks`.

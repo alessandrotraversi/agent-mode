@@ -1,0 +1,10 @@
+#!/bin/sh
+# Segunda barreira: roda TODOS os gates antes de cada push. Pega commits que
+# entraram com --no-verify (que pula o pre-commit) antes que saiam da máquina.
+cd "$(git rev-parse --show-toplevel)" || exit 1
+echo "pre-push: rodando todos os gates..."
+node scripts/gates.mjs || {
+  echo "" >&2
+  echo "pre-push: push bloqueado. Algum commit entrou com gate vermelho (--no-verify?). Corrija e faça um novo commit." >&2
+  exit 1
+}

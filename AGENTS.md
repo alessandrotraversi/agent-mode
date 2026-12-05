@@ -15,7 +15,8 @@ Este arquivo é só o índice. O detalhe está em `docs/`. Se algo aqui estiver 
 
 ## Provar que nada quebrou
 - `npm run gates`: roda todas as regras e termina com uma linha por violação (`ID arquivo detalhe`).
-  O hook `.githooks/pre-commit` roda os mesmos gates em todo commit (o up ativa o hook).
+  O hook `.githooks/pre-commit` roda os mesmos gates em todo commit e `.githooks/pre-push` em todo push.
+  Nunca use `--no-verify`: se um gate acusa algo que ainda não existe, crie no mesmo commit.
 - Contrato HTTP: `cd blackbox && npm ci`, depois `API_URL=<API da cópia> npm test`
   (a URL sai no `npm run up`). Rotas, corpos, status e códigos de erro não mudam.
 - Teste unitário fica ao lado do código (`api/src/**/*.test.ts`) e não usa banco.
