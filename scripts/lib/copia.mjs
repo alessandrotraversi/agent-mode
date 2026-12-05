@@ -97,7 +97,7 @@ export function vivo(pid) {
 // da cópia), para nunca matar processo de outra worktree se o pid for reciclado.
 export function ehDestaCopia(pid) {
   if (!vivo(pid)) return false
-  const r = spawnSync('ps', ['-o', 'command=', '-p', String(pid)], { encoding: 'utf8' })
+  const r = spawnSync('ps', ['-ww', '-o', 'command=', '-p', String(pid)], { encoding: 'utf8' })
   return r.status === 0 && r.stdout.includes(RAIZ + path.sep)
 }
 
