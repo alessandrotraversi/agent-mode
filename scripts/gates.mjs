@@ -43,6 +43,16 @@ function rodar(cmd, argv, { cwd = RAIZ, env = {} } = {}) {
 // Cada checagem devolve { nome, ok, log, violacoes: [{ id, arquivo, detalhe }] }
 
 async function g1(projeto) {
+  // Sem o Prisma Client gerado, o tsc acusa "no exported member" em tudo que usa o banco.
+  // A causa é o ambiente, não o código: avisa em vez de induzir alguém a trocar tipos por any.
+  if (projeto === 'api' && !fs.existsSync(path.join(RAIZ, 'api/node_modules/.prisma/client/schema.prisma'))) {
+    return {
+      nome: 'G1 tipos (api)',
+      ok: false,
+      log: '',
+      violacoes: [{ id: 'G1', arquivo: 'api/prisma/schema.prisma', detalhe: 'Prisma Client não gerado: rode npm run up (ou npx prisma generate em api/). Não troque tipos por any.' }],
+    }
+  }
   const r = await rodar(BIN(projeto, 'tsc'), ['--noEmit', '--pretty', 'false', '-p', 'tsconfig.json'], { cwd: path.join(RAIZ, projeto) })
   const violacoes = []
   for (const linha of r.out.split('\n')) {
